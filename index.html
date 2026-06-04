@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Live LED Control Panel — control your ESP8266 NodeMCU LED with an interactive real-time dashboard." />
+  <title>Live LED Control Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ─── Glassmorphism Navigation Bar ─── -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <i class="fa-solid fa-microchip brand-icon"></i>
+        <span class="brand-text">ESP8266 NodeMCU</span>
+      </div>
+      <div class="ws-status" id="ws-status-badge">
+        <div class="ws-dot disconnected" id="ws-status-dot"></div>
+        <span class="ws-text disconnected" id="ws-status-text">Disconnected</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Hero Header ─── -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1 class="hero-heading">Live LED Control Panel</h1>
+      <p class="hero-subheading">Real-time WebSocket Controller for IoT Hardware</p>
+    </div>
+  </header>
+
+  <!-- ─── Main Dashboard Layout ─── -->
+  <main class="dashboard">
+    <div class="dashboard-grid">
+      <!-- Left Column: Settings and Message Log -->
+      <div class="dash-column">
+        <!-- Connection Card -->
+        <section class="glass-card" id="connection-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <i class="fa-solid fa-link card-icon icon-blue"></i>
+              <h2 class="card-title">Connection Settings</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="input-group">
+              <label for="ws-url" class="input-label">WebSocket Server URL</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-network-wired input-icon"></i>
+                <input type="text" id="ws-url" placeholder="ws://192.168.1.100:81" value="ws://192.168.1.100:81" />
+              </div>
+              <span class="input-hint">Example: ws://192.168.1.100:81 (port 81 is standard for ESP8266 WS)</span>
+            </div>
+            <button id="connect-btn" class="btn btn-primary btn-glow">
+              <i class="fa-solid fa-plug btn-icon"></i>
+              <span>Connect Link</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Message Log Card -->
+        <section class="glass-card" id="log-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <i class="fa-solid fa-terminal card-icon icon-yellow"></i>
+              <h2 class="card-title">WebSocket Message Log</h2>
+            </div>
+            <button id="clear-logs-btn" class="btn-text" title="Clear All Log History">
+              <i class="fa-solid fa-trash-can"></i> Clear
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="terminal-container">
+              <div class="terminal-logs" id="terminal-logs">
+                <div class="log-line system-msg">
+                  <span class="log-time">[11:47:14]</span>
+                  <span class="log-text">System initialized. Awaiting connection URL.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: LED Control Center -->
+      <div class="dash-column">
+        <section class="glass-card led-control-card" id="control-card">
+          <div class="card-header center-header">
+            <div class="card-title-group">
+              <i class="fa-solid fa-lightbulb card-icon icon-green"></i>
+              <h2 class="card-title">LED Hardware Control</h2>
+            </div>
+          </div>
+          <div class="card-body led-center-body">
+            <!-- Glowing LED Node -->
+            <div class="led-display-container">
+              <!-- Glow ring is placed behind the LED circle -->
+              <div class="led-card-interactive" id="led-hardware-node" data-color="blue" data-state="off">
+                <div class="led-glow-ring"></div>
+                <div class="led-circle"></div>
+                <div class="led-label">NodeMCU LED</div>
+                <div class="led-status" id="led-hardware-status">OFF</div>
+              </div>
+            </div>
+
+            <!-- LED Controls -->
+            <div class="control-actions">
+              <button id="led-on-btn" class="btn btn-success" disabled>
+                <i class="fa-solid fa-power-off btn-icon"></i>
+                <span>Turn ON</span>
+              </button>
+              <button id="led-off-btn" class="btn btn-danger" disabled>
+                <i class="fa-solid fa-circle-xmark btn-icon"></i>
+                <span>Turn OFF</span>
+              </button>
+            </div>
+
+            <!-- Status banner when disconnected -->
+            <div class="connection-warning" id="control-lock-warning">
+              <i class="fa-solid fa-lock"></i> Connect to WebSocket server to send commands
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ─── Toast Container ─── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ─── Footer ─── -->
+  <footer class="app-footer">
+    <p>Live LED Control Panel &copy; 2026. Designed for ESP8266 WebSocket integrations.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
